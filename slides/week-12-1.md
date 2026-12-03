@@ -68,12 +68,12 @@ times_three(["hi"])
 
 Python doesn't check type annotations! Libraries can read them at runtime, but this is uncommon. Use a type checker to check them.
 
-- mypy: The original type checker, started by Jukka Lehtosalo with help from CPython core developers.
-- Pyright: Microsoft's type checker. Powers Pylance in VS Code.
-- Pyre / Pyrefly: Meta's type checkers. Pyre is in OCaml; Pyrefly (its replacement) is in Rust.
-- pytype: Google's type checker with inference. Deprecated.
+- mypy (cpython): The original type checker, by Jukka Lehtosalo.
+- Pyright (Microsoft): Powers Pylance in VS Code.
+- pytype (Google): supports inference. Deprecated.
 - PyCharm also has a built-in one.
-- ty (beta): from Astral, written in Rust (by the Ruff/uv devs).
+- Pyre / Pyrefly (Meta): Pyre was OCaml; Pyrefly is Rust.
+- ty (Astral): written in Rust (by the Ruff/uv devs).
 
 ---
 
@@ -93,7 +93,7 @@ We can study types, generics, Protocols, etc. All without leaving Python!
 - Type annotations are evaluated & stored on class/module/function (lazily evaluated on access in 3.14+)
 - Type annotations are thrown away inside functions
 - A string is identical to its evaluated contents
-- If you `from __future__ import annotations` (Python 3.7), then unevaluated strings are stored instead
+- With `from __future__ import annotations`, then strings are stored
 
 Some libraries that use runtime annotations are Pydantic and beartype. They should still be types, though.
 
